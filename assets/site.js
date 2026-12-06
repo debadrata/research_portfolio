@@ -81,7 +81,7 @@
     const category=button.dataset.projectFilter;
     $$('[data-project-filter]').forEach(b=>{const active=b===button;b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active));});
     let count=0;
-    projectCards.forEach(card=>{const show=category==='all'||card.dataset.category===category;card.hidden=!show;if(show)count++;});
+    projectCards.forEach(card=>{const show=category==='all'||card.dataset.category.split('|').includes(category);card.hidden=!show;if(show)count++;});
     const output=$('[data-project-count]');if(output)output.textContent=`${count} research projects`;
   }));
 
